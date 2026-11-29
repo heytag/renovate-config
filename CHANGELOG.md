@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.7](https://github.com/heytag/renovate-config/compare/v0.0.6...v0.0.7) (2026-11-29)
+
+
+### Features
+
+* **preset:** add nextjs preset; activate vulnerability alerts ([#44](https://github.com/heytag/renovate-config/issues/44)) ([4834e99](https://github.com/heytag/renovate-config/commit/4834e99807d0e96a8f41ca998a0c498a9856a254))
+
 ## [0.0.6](https://github.com/heytag/renovate-config/compare/v0.0.5...v0.0.6) (2026-11-17)
 
 
