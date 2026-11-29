@@ -1,4 +1,19 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Preset for repos that run a Kirby CMS backend. Extend to centralise getkirby/* version tracking, automerge rules, and PHP dependency constraints here as they grow."
+  "description": "Preset for repos that run a Kirby CMS backend (getkirby/cms) or use Kirby Query Language (getkirby/kql).",
+  "packageRules": [
+    {
+      "description": "Kirby CMS + KQL major updates: never automerge — content migrations and API changes require manual review",
+      "matchPackageNames": ["getkirby/cms", "getkirby/kql"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "labels": ["dependencies", "manual-review"]
+    },
+    {
+      "description": "Kirby CMS + KQL minor/patch updates: appear immediately — Kirby ships security fixes as minor releases",
+      "matchPackageNames": ["getkirby/cms", "getkirby/kql"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "minimumReleaseAge": "0 days"
+    }
+  ]
 }

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Preset for repos that run a CrowdSec WAF/IDS agent. Security tools should receive patch and minor updates immediately — waiting 3 days on a WAF update defeats the purpose.",
+  "packageRules": [
+    {
+      "description": "CrowdSec agent: patch/minor updates bypass the global 3-day hold — WAF signature and engine fixes should ship immediately",
+      "matchPackageNames": ["crowdsecurity/crowdsec"],
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "minimumReleaseAge": "0 days"
+    },
+    {
+      "description": "CrowdSec agent: major updates require manual review — plugin API changes can break bouncer compatibility",
+      "matchPackageNames": ["crowdsecurity/crowdsec"],
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "labels": ["dependencies", "manual-review"]
+    }
+  ]
+}

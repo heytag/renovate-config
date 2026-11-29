@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Preset for repos that run a PostgreSQL database container. Major version upgrades require a manual pg_upgrade migration and must never be automerged.",
+  "packageRules": [
+    {
+      "description": "PostgreSQL major upgrades: blocked — requires manual pg_upgrade; a silent Docker tag bump would corrupt the data directory",
+      "matchPackageNames": ["postgres"],
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}

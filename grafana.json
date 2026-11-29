@@ -1,0 +1,36 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Preset for repos that run Grafana observability tools (Grafana Alloy, Grafana OSS). Observability infrastructure changes are low-risk and patch/minor updates can ship immediately.",
+  "packageRules": [
+    {
+      "description": "Grafana Alloy: patch/minor updates bypass the global 3-day hold — telemetry pipeline changes are low-risk",
+      "matchPackageNames": ["grafana/alloy"],
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "minimumReleaseAge": "0 days"
+    },
+    {
+      "description": "Grafana Alloy: major updates require manual review — config DSL changes may need migration",
+      "matchPackageNames": ["grafana/alloy"],
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "labels": ["dependencies", "manual-review"]
+    },
+    {
+      "description": "Grafana OSS: patch/minor updates bypass the global 3-day hold",
+      "matchPackageNames": ["grafana/grafana", "grafana/grafana-oss"],
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "minimumReleaseAge": "0 days"
+    },
+    {
+      "description": "Grafana OSS: major updates require manual review — dashboard JSON schema and plugin API can break",
+      "matchPackageNames": ["grafana/grafana", "grafana/grafana-oss"],
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "labels": ["dependencies", "manual-review"]
+    }
+  ]
+}
