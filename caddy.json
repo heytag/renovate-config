@@ -1,0 +1,4 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Preset for repos that build or ship a Caddy / FrankenPHP server. Extend to centralise Caddy module version tracking and automerge rules here as they grow."
+}

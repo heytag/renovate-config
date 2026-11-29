@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Preset for repos that run or proxy a server-side GTM (sGTM) container.",
+  "packageRules": [
+    {
+      "description": "sGTM Google Cloud Tagging image: update at any time — not just on the global schedule — because sGTM container updates often carry tag-template fixes that should ship immediately",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["gcr.io/cloud-tagging-10302018/gtm-cloud-image"],
+      "schedule": ["at any time"]
+    }
+  ]
+}

@@ -81,18 +81,6 @@
       "labels": ["dependencies", "manual-review"]
     },
     {
-      "description": "Auth packages: never automerge — always review. Next.js and React are handled by the nextjs.json preset.",
-      "matchPackageNames": ["@auth/core", "better-auth"],
-      "automerge": false,
-      "labels": ["dependencies", "manual-review"]
-    },
-    {
-      "description": "sGTM Google Cloud Tagging image: update immediately, not just Monday",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["gcr.io/cloud-tagging-10302018/gtm-cloud-image"],
-      "schedule": ["at any time"]
-    },
-    {
       "description": "Ignore internal heytag base images on STACKIT registry — not publicly accessible by Renovate. Regex is unanchored to also match when the FROM line uses an ARG for the registry (Renovate substitutes 'invalid' for unresolved ARGs, yielding 'invalid/heytag/...').",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["/heytag\\/(bun-next-base|caddy-next-base)/"],

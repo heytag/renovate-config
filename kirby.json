@@ -1,0 +1,4 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Preset for repos that run a Kirby CMS backend. Extend to centralise getkirby/* version tracking, automerge rules, and PHP dependency constraints here as they grow."
+}
