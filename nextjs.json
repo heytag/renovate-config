@@ -1,0 +1,18 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Preset for repos that run a Next.js application. Extend alongside the base preset: [\"github>heytag/renovate-config#vX.Y.Z\", \"github>heytag/renovate-config:nextjs#vX.Y.Z\"]",
+  "packageRules": [
+    {
+      "description": "Next.js + React: never automerge — always require manual review",
+      "matchPackageNames": ["next", "react", "react-dom"],
+      "automerge": false,
+      "labels": ["dependencies", "manual-review"]
+    },
+    {
+      "description": "Next.js + React patch updates: appear immediately — 3-day minimum-release-age does not apply, CVE fixes must not wait",
+      "matchPackageNames": ["next", "react", "react-dom"],
+      "matchUpdateTypes": ["patch"],
+      "minimumReleaseAge": "0 days"
+    }
+  ]
+}

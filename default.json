@@ -16,7 +16,9 @@
   "rebaseWhen": "behind-base-branch",
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
-    "enabled": false
+    "enabled": true,
+    "minimumReleaseAge": "0 days",
+    "labels": ["dependencies", "security"]
   },
   "customManagers": [
     {
@@ -51,7 +53,7 @@
       "description": "Update heytag/renovate-config version pin in extends",
       "managerFilePatterns": ["/^renovate\\.json5?$/", "/^\\.github/renovate\\.json5?$/"],
       "matchStrings": [
-        "\"github>heytag/renovate-config#(?<currentValue>[^\"]+)\""
+        "\"github>heytag/renovate-config(?::[^#\"]+)?#(?<currentValue>[^\"]+)\""
       ],
       "depNameTemplate": "heytag/renovate-config",
       "datasourceTemplate": "github-releases",
@@ -79,8 +81,8 @@
       "labels": ["dependencies", "manual-review"]
     },
     {
-      "description": "Never automerge core framework and auth — always review",
-      "matchPackageNames": ["next", "react", "react-dom", "@auth/core", "better-auth"],
+      "description": "Auth packages: never automerge — always review. Next.js and React are handled by the nextjs.json preset.",
+      "matchPackageNames": ["@auth/core", "better-auth"],
       "automerge": false,
       "labels": ["dependencies", "manual-review"]
     },
