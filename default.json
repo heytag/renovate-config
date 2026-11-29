@@ -16,7 +16,9 @@
   "rebaseWhen": "behind-base-branch",
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
-    "enabled": false
+    "enabled": true,
+    "minimumReleaseAge": "0 days",
+    "labels": ["dependencies", "security"]
   },
   "customManagers": [
     {
@@ -51,7 +53,7 @@
       "description": "Update heytag/renovate-config version pin in extends",
       "managerFilePatterns": ["/^renovate\\.json5?$/", "/^\\.github/renovate\\.json5?$/"],
       "matchStrings": [
-        "\"github>heytag/renovate-config#(?<currentValue>[^\"]+)\""
+        "\"github>heytag/renovate-config(?::[^#\"]+)?#(?<currentValue>[^\"]+)\""
       ],
       "depNameTemplate": "heytag/renovate-config",
       "datasourceTemplate": "github-releases",
@@ -77,18 +79,6 @@
       "matchUpdateTypes": ["major"],
       "automerge": false,
       "labels": ["dependencies", "manual-review"]
-    },
-    {
-      "description": "Never automerge core framework and auth — always review",
-      "matchPackageNames": ["next", "react", "react-dom", "@auth/core", "better-auth"],
-      "automerge": false,
-      "labels": ["dependencies", "manual-review"]
-    },
-    {
-      "description": "sGTM Google Cloud Tagging image: update immediately, not just Monday",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["gcr.io/cloud-tagging-10302018/gtm-cloud-image"],
-      "schedule": ["at any time"]
     },
     {
       "description": "Ignore internal heytag base images on STACKIT registry — not publicly accessible by Renovate. Regex is unanchored to also match when the FROM line uses an ARG for the registry (Renovate substitutes 'invalid' for unresolved ARGs, yielding 'invalid/heytag/...').",
