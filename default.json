@@ -14,6 +14,7 @@
   "labels": ["dependencies"],
   "platformAutomerge": false,
   "rebaseWhen": "behind-base-branch",
+  "postUpdateOptions": ["gomodTidy"],
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
     "enabled": true,
@@ -97,6 +98,26 @@
       "matchPackageNames": ["heytag/renovate-config"],
       "automerge": true,
       "minimumReleaseAge": "0 days"
+    },
+    {
+      "description": "Group all OpenTelemetry packages into one PR — they share go.mod and always need to move together",
+      "matchPackagePatterns": ["^go\\.opentelemetry\\.io/"],
+      "groupName": "OpenTelemetry"
+    },
+    {
+      "description": "Group all go-jose versions (v3, v4, v5, ...) — major-version path changes always cause go.mod conflicts when split across PRs",
+      "matchPackagePatterns": ["^github\\.com/go-jose/go-jose"],
+      "groupName": "go-jose"
+    },
+    {
+      "description": "Group golang.org/x/* packages — frequently updated together and all touch go.mod",
+      "matchPackagePatterns": ["^golang\\.org/x/"],
+      "groupName": "golang.org/x"
+    },
+    {
+      "description": "Group google.golang.org/* packages (grpc, protobuf, genproto) — released in lockstep",
+      "matchPackagePatterns": ["^google\\.golang\\.org/"],
+      "groupName": "google.golang.org"
     }
   ]
 }
