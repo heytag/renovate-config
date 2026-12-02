@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.9](https://github.com/heytag/renovate-config/compare/v0.0.8...v0.0.9) (2026-12-02)
+
+
+### Features
+
+* **terraform:** auto-merge minor/patch provider updates, keep major as manual ([#53](https://github.com/heytag/renovate-config/issues/53)) ([aa36aa5](https://github.com/heytag/renovate-config/commit/aa36aa596ca254610e879425d146e8fb7bfdbeca))
+
 ## [0.0.8](https://github.com/heytag/renovate-config/compare/v0.0.7...v0.0.8) (2026-12-02)
 
 
