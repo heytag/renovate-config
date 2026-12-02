@@ -3,9 +3,17 @@
   "description": "Preset for Terraform repos. Extend alongside the base preset: [\"github>heytag/renovate-config#vX.Y.Z\", \"github>heytag/renovate-config:terraform#vX.Y.Z\"]",
   "packageRules": [
     {
-      "description": "Terraform providers and modules: manual review — provider changes can break infrastructure even in patch releases; overrides base-preset patch-automerge",
+      "description": "Terraform providers minor/patch: auto-merge — these rarely contain breaking changes and keeping up-to-date reduces security exposure",
       "matchManagers": ["terraform"],
-      "groupName": "terraform providers",
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "terraform providers (minor/patch)",
+      "automerge": true
+    },
+    {
+      "description": "Terraform providers major: manual review — major versions can change resource schemas, rename or remove resources",
+      "matchManagers": ["terraform"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "terraform providers (major)",
       "automerge": false,
       "labels": ["dependencies", "infrastructure"]
     }
