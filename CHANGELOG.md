@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.0.8](https://github.com/heytag/renovate-config/compare/v0.0.7...v0.0.8) (2026-12-02)
+
+
+### Features
+
+* **go:** group oTel/go-jose/golang.org/google.golang.org and enable gomodTidy globally ([#51](https://github.com/heytag/renovate-config/issues/51)) ([2a8da96](https://github.com/heytag/renovate-config/commit/2a8da96a8fb3bd1d09117c53a8be4fa251b971d8))
+* **presets:** add postgres, crowdsec, grafana presets; expand kirby with KQL ([2c37e3e](https://github.com/heytag/renovate-config/commit/2c37e3e27f80b1f212497ccb017846990c9f474f))
+* **terraform:** add terraform preset for infrastructure repos ([#52](https://github.com/heytag/renovate-config/issues/52)) ([1d18f26](https://github.com/heytag/renovate-config/commit/1d18f265496bb17f9da07e416d41d280eedadb9c))
+
 ## [0.0.7](https://github.com/heytag/renovate-config/compare/v0.0.6...v0.0.7) (2026-11-29)
 
 
