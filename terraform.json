@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Preset for Terraform repos. Extend alongside the base preset: [\"github>heytag/renovate-config#vX.Y.Z\", \"github>heytag/renovate-config:terraform#vX.Y.Z\"]",
+  "packageRules": [
+    {
+      "description": "Terraform providers and modules: manual review — provider changes can break infrastructure even in patch releases; overrides base-preset patch-automerge",
+      "matchManagers": ["terraform"],
+      "groupName": "terraform providers",
+      "automerge": false,
+      "labels": ["dependencies", "infrastructure"]
+    }
+  ]
+}
