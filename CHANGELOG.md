@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.10](https://github.com/heytag/renovate-config/compare/v0.0.9...v0.0.10) (2026-12-03)
+
+
+### Features
+
+* **regex:** add custom manager for renovate-version -slim image pins ([d24448b](https://github.com/heytag/renovate-config/commit/d24448b76a017adee26fbeea3a352aa7db8ac65c))
+* **regex:** add custom manager for renovate-version -slim image pins ([#55](https://github.com/heytag/renovate-config/issues/55)) ([b23953d](https://github.com/heytag/renovate-config/commit/b23953d03645cbac2a12401fd7b2b611531b8e1a))
+
 ## [0.0.9](https://github.com/heytag/renovate-config/compare/v0.0.8...v0.0.9) (2026-12-02)
 
 
