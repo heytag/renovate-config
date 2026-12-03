@@ -24,6 +24,15 @@
   "customManagers": [
     {
       "customType": "regex",
+      "description": "Update renovate-version pins that use the -slim Docker image variant. Annotation format: # renovate: datasource=docker depName=<image>\\nrenovate-version: \"<version>-slim\". Captures only the numeric version part so the -slim suffix is preserved on update.",
+      "managerFilePatterns": ["/.github/workflows/.*\\.yml$/", "/(^|/)action\\.ya?ml$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[^\\s]+) depName=(?<depName>[^\\s]+)\\s+renovate-version:\\s*\"?(?<currentValue>[0-9][^-\"\\s]*)-slim\"?"
+      ],
+      "extractVersionTemplate": "^(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
       "description": "Update pinned versions in workflow/action files annotated with renovate comments. Only matches semver-like values (v?digit...) so 'uses: org/repo@ref' action references are never captured.",
       "managerFilePatterns": ["/.github/workflows/.*\\.yml$/", "/(^|/)action\\.ya?ml$/"],
       "matchStrings": [
