@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.11](https://github.com/heytag/renovate-config/compare/v0.0.10...v0.0.11) (2026-12-03)
+
+
+### Bug Fixes
+
+* **regex:** remove slim custom manager — Renovate dropped -slim tags after v37 ([4d20d01](https://github.com/heytag/renovate-config/commit/4d20d01a4b1d648354b3377c3130b2b707cb4896))
+* **regex:** remove slim custom manager ([#57](https://github.com/heytag/renovate-config/issues/57)) ([83ad63a](https://github.com/heytag/renovate-config/commit/83ad63a56d09a082aad6d22c713606de245adeb6))
+
 ## [0.0.10](https://github.com/heytag/renovate-config/compare/v0.0.9...v0.0.10) (2026-12-03)
 
 
