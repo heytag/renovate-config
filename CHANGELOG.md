@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.13](https://github.com/heytag/renovate-config/compare/v0.0.12...v0.0.13) (2026-12-07)
+
+
+### Features
+
+* **default:** auto-merge renovatebot/github-action immediately ([#62](https://github.com/heytag/renovate-config/issues/62)) ([2123670](https://github.com/heytag/renovate-config/commit/21236709c894e158cc829a3c62df9ee6f165386a))
+
 ## [0.0.12](https://github.com/heytag/renovate-config/compare/v0.0.11...v0.0.12) (2026-12-07)
 
 
