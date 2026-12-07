@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.12](https://github.com/heytag/renovate-config/compare/v0.0.11...v0.0.12) (2026-12-07)
+
+
+### Features
+
+* **kirby:** group major updates into one PR and bump range constraint ([#59](https://github.com/heytag/renovate-config/issues/59)) ([b6f6b50](https://github.com/heytag/renovate-config/commit/b6f6b50fd6337e995a3c8c75abb5c1a2a6bc9f8c))
+
 ## [0.0.11](https://github.com/heytag/renovate-config/compare/v0.0.10...v0.0.11) (2026-12-03)
 
 
