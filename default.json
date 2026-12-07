@@ -100,6 +100,13 @@
       "minimumReleaseAge": "0 days"
     },
     {
+      "description": "renovatebot/github-action: auto-merge immediately — releases every 2–3 days, so the 3-day stability delay causes PRs to be superseded before they can merge",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["renovatebot/github-action"],
+      "automerge": true,
+      "minimumReleaseAge": "0 days"
+    },
+    {
       "description": "Group all OpenTelemetry packages into one PR — they share go.mod and always need to move together",
       "matchPackagePatterns": ["^go\\.opentelemetry\\.io/"],
       "groupName": "OpenTelemetry"
