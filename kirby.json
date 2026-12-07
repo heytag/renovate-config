@@ -3,9 +3,11 @@
   "description": "Preset for repos that run a Kirby CMS backend (getkirby/cms) or use Kirby Query Language (getkirby/kql).",
   "packageRules": [
     {
-      "description": "Kirby CMS + KQL major updates: never automerge — content migrations and API changes require manual review",
+      "description": "Kirby CMS + KQL major updates: group into one PR (they share major versions), never automerge — content migrations and API changes require manual review",
       "matchPackageNames": ["getkirby/cms", "getkirby/kql"],
       "matchUpdateTypes": ["major"],
+      "groupName": "Kirby CMS + KQL (major)",
+      "rangeStrategy": "bump",
       "automerge": false,
       "labels": ["dependencies", "manual-review"]
     },
