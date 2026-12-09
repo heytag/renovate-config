@@ -42,6 +42,15 @@
     },
     {
       "customType": "regex",
+      "description": "Update FROM versions in Dockerfiles annotated with renovate comments (e.g. images on private registries tracked via github-releases instead of the Docker datasource)",
+      "managerFilePatterns": ["/(^|/)Dockerfile[^/]*$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[^\\s]+) depName=(?<depName>[^\\s]+)\\s+FROM [^\\s:]+:(?<currentValue>[^\\s]+)"
+      ],
+      "extractVersionTemplate": "^v?(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
       "description": "Update pinned release downloads in Dockerfiles annotated with renovate comments",
       "managerFilePatterns": ["/(^|/)Dockerfile[^/]*$/"],
       "matchStrings": [
@@ -84,7 +93,7 @@
     {
       "description": "Ignore internal heytag base images on STACKIT registry — not publicly accessible by Renovate. Regex is unanchored to also match when the FROM line uses an ARG for the registry (Renovate substitutes 'invalid' for unresolved ARGs, yielding 'invalid/heytag/...').",
       "matchDatasources": ["docker"],
-      "matchPackageNames": ["/heytag\\/(bun-next-base|caddy-next-base)/"],
+      "matchPackageNames": ["/heytag\\/(bun-next-base|caddy-next-base|frankenphp-kirby-base)/"],
       "enabled": false
     },
     {
