@@ -15,6 +15,7 @@
   "platformAutomerge": false,
   "rebaseWhen": "behind-base-branch",
   "postUpdateOptions": ["gomodTidy"],
+  "composerIgnorePlatformReqs": ["php"],
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
     "enabled": true,
