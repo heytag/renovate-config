@@ -11,10 +11,5 @@ permissions:
 
 jobs:
   release-please:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: googleapis/release-please-action@v5.0.0
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          config-file: .github/release-please-config.json
-          manifest-file: .github/.release-please-manifest.json
+    uses: heytag/ci-actions/.github/workflows/release-please.yml@v2.9.0
+    secrets: inherit
