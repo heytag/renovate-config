@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.16](https://github.com/heytag/renovate-config/compare/v0.0.15...v0.0.16) (2026-12-09)
+
+
+### Bug Fixes
+
+* **composer:** ignore PHP platform requirement in lockfile updates ([#67](https://github.com/heytag/renovate-config/issues/67)) ([3bd3fb4](https://github.com/heytag/renovate-config/commit/3bd3fb40973b60b01344fd9e24fa13ffc863d9db))
+
 ## [0.0.15](https://github.com/heytag/renovate-config/compare/v0.0.14...v0.0.15) (2026-12-09)
 
 
